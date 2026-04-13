@@ -1,0 +1,24 @@
+{
+  "name": "Next.js 16 - Node.js 22 Only",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:4-24-trixie",
+
+  "features": {},
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "ms-vscode-remote.remote-containers",
+        "tamasfe.even-better-toml"
+      ]
+    }
+  },
+
+  "postCreateCommand": "npm --version && node --version && echo '✅ Node.js dev container is ready!'",
+
+  "forwardPorts": [3000],
+
+  "postAttachCommand": "echo '🚀 Next steps inside the container:\n  npx create next-app@latest . --typescript --tailwind --eslint --app --yes'"
+}
