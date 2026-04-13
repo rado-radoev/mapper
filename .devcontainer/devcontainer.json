@@ -1,9 +1,8 @@
 {
   "name": "Next.js 16 - Node.js 22 Only",
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:4-24-trixie",
-
-  "features": {},
-
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspace",
   "customizations": {
     "vscode": {
       "extensions": [
@@ -11,14 +10,18 @@
         "esbenp.prettier-vscode",
         "bradlc.vscode-tailwindcss",
         "ms-vscode-remote.remote-containers",
-        "tamasfe.even-better-toml"
+        "tamasfe.even-better-toml",
+        "amazonwebservices.aws-toolkit-vscode"
       ]
     }
   },
 
-  "postCreateCommand": "npm --version && node --version && echo '✅ Node.js dev container is ready!'",
+  "postCreateCommand": "npm ci && echo '✅ Node.js dev container is ready!'",
+  "postStartCommand": "git config --global --add safe.directory ${containerWorkspaceFolder}",
 
-  "forwardPorts": [3000],
+  "forwardPorts": [3000, 8000],
+  "remoteUser": "node",
+  "updateRemoteUserUID": true,
 
-  "postAttachCommand": "echo '🚀 Next steps inside the container:\n  npx create next-app@latest . --typescript --tailwind --eslint --app --yes'"
+  "postAttachCommand": "echo '🚀 Starting server ...' && npm run dev"
 }
